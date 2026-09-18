@@ -453,6 +453,53 @@
       color: var(--accent);
     }
 
+    /* EDUCATION & CERTIFICATIONS */
+    .edu-degree {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .edu-school {
+      font-size: 13px;
+      color: var(--dim);
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .edu-date {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .cert-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cert-list li {
+      font-size: 13px;
+      color: var(--dim);
+      line-height: 1.6;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .cert-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
     /* EXPERIENCE */
     .exp-list {
       display: flex;
@@ -584,6 +631,21 @@
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       color: var(--dim);
+    }
+
+    .exp-track-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin: 0 0 20px 72px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .exp-track-label:not(:first-child) {
+      margin-top: 4px;
     }
 
     /* PROJECTS */
@@ -1127,6 +1189,10 @@
       .exp-node {
         display: none;
       }
+
+      .exp-track-label {
+        margin-left: 0;
+      }
     }
   </style>
 </head>
@@ -1139,6 +1205,7 @@
         <ul class="nav-links">
           <li><a href="#skills">Skills</a></li>
           <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -1161,13 +1228,15 @@
           </h1>
           <p class="hero-bio ha ha-3">
             I'm Daniel — a <strong>fullstack Java developer</strong> and
-            Mechanical Engineering graduate with 3+ years building backend
+            Mechanical Engineering graduate with 1+ years building backend
             systems with <strong>Spring Boot</strong>, clean frontends with
             <strong>React</strong>, and integrating
-            <strong>AI APIs</strong> and
-            <strong>Shopify</strong> customisations for real clients. I also
-            design in <strong>Figma</strong> and care deeply about the full
-            product experience.
+            <strong>AI APIs</strong>, payment gateways, and
+            <strong>Shopify</strong> customisations for real clients. My
+            industrial field experience in oil & gas operations gives me a
+            first-hand understanding of engineering workflows that I bring
+            into software design — I also design in <strong>Figma</strong>
+            and care deeply about the full product experience.
           </p>
           <div class="hero-actions ha ha-4">
             <a href="#projects" class="btn btn-primary">View My Work</a>
@@ -1183,7 +1252,7 @@
       </div>
       <div class="hero-stats ha ha-5">
         <div class="stat">
-          <div class="stat-n">3+</div>
+          <div class="stat-n">1+</div>
           <div class="stat-l">Years Experience</div>
         </div>
         <div class="stat">
@@ -1218,8 +1287,12 @@
             <span class="chip hi">Spring Boot</span>
             <span class="chip">Spring MVC</span>
             <span class="chip">Spring Security</span>
+            <span class="chip">PHP</span>
             <span class="chip">REST APIs</span>
             <span class="chip">Microservices</span>
+            <span class="chip">Keycloak</span>
+            <span class="chip">Rate Limiting</span>
+            <span class="chip">Load Balancing</span>
             <span class="chip">Hibernate / JPA</span>
             <span class="chip">Maven</span>
           </div>
@@ -1228,8 +1301,10 @@
           <div class="skill-group-title">Frontend</div>
           <div class="skill-chips">
             <span class="chip hi">React</span>
+            <span class="chip">React Native (Expo)</span>
             <span class="chip">Vite</span>
             <span class="chip">JavaScript (ES6+)</span>
+            <span class="chip">TypeScript</span>
             <span class="chip">Tailwind CSS</span>
             <span class="chip">Alpine.js</span>
             <span class="chip">Thymeleaf</span>
@@ -1238,29 +1313,35 @@
           </div>
         </div>
         <div class="skill-group reveal reveal-d3">
-          <div class="skill-group-title">Database & DevOps</div>
+          <div class="skill-group-title">Databases</div>
           <div class="skill-chips">
             <span class="chip hi">PostgreSQL</span>
             <span class="chip hi">MySQL</span>
-            <span class="chip">Docker</span>
+            <span class="chip">MongoDB</span>
+          </div>
+        </div>
+        <div class="skill-group reveal reveal-d1">
+          <div class="skill-group-title">DevOps</div>
+          <div class="skill-chips">
+            <span class="chip hi">Docker</span>
             <span class="chip">Git / GitHub</span>
             <span class="chip">CI/CD</span>
             <span class="chip">Postman</span>
             <span class="chip">Linux</span>
-          </div>
-        </div>
-        <div class="skill-group reveal reveal-d1">
-          <div class="skill-group-title">Deployment</div>
-          <div class="skill-chips">
-            <span class="chip hi">Render</span>
-            <span class="chip hi">Vercel</span>
-            <span class="chip">Docker</span>
-            <span class="chip">AWS (basics)</span>
             <span class="chip">IntelliJ IDEA</span>
             <span class="chip">VS Code</span>
           </div>
         </div>
         <div class="skill-group reveal reveal-d2">
+          <div class="skill-group-title">Deployment</div>
+          <div class="skill-chips">
+            <span class="chip hi">Render</span>
+            <span class="chip hi">Vercel</span>
+            <span class="chip">Netlify</span>
+            <span class="chip">AWS (basics)</span>
+          </div>
+        </div>
+        <div class="skill-group reveal reveal-d3">
           <div class="skill-group-title">UI/UX & Shopify</div>
           <div class="skill-chips">
             <span class="chip hi">Figma</span>
@@ -1271,7 +1352,7 @@
             <span class="chip">Prototyping</span>
           </div>
         </div>
-        <div class="skill-group reveal reveal-d3">
+        <div class="skill-group reveal reveal-d1">
           <div class="skill-group-title">AI Integration</div>
           <div class="skill-chips">
             <span class="chip hi">OpenAI API</span>
@@ -1279,6 +1360,24 @@
             <span class="chip">AI Automation</span>
             <span class="chip">LangChain basics</span>
             <span class="chip">API Integration</span>
+          </div>
+        </div>
+        <div class="skill-group reveal reveal-d2">
+          <div class="skill-group-title">Payments</div>
+          <div class="skill-chips">
+            <span class="chip hi">Flutterwave</span>
+            <span class="chip hi">Paystack</span>
+          </div>
+        </div>
+        <div class="skill-group reveal reveal-d3">
+          <div class="skill-group-title">Engineering & Industrial</div>
+          <div class="skill-chips">
+            <span class="chip">Mechanical Systems Maintenance</span>
+            <span class="chip">Equipment Diagnostics</span>
+            <span class="chip">Fire Safety & Suppression</span>
+            <span class="chip">Access Control Systems</span>
+            <span class="chip">Preventive Maintenance</span>
+            <span class="chip">Technical Documentation</span>
           </div>
         </div>
       </div>
@@ -1294,53 +1393,125 @@
         <div class="section-line"></div>
       </div>
       <div class="exp-list">
+        <div class="exp-track-label">Software Engineering</div>
         <!-- Hadoy -->
         <div class="exp-item reveal reveal-d1">
           <div class="exp-node">1</div>
           <div class="exp-body">
             <div class="exp-top">
-              <div class="exp-role">Full Stack Developer — Contract</div>
-              <div class="exp-period">2025 – Present</div>
+              <div class="exp-role">Full Stack Developer</div>
+              <div class="exp-period">January 2026 – Present</div>
             </div>
-            <div class="exp-company">Hadoy</div>
+            <div class="exp-company">Hadoy · Lagos, Nigeria</div>
+            <p class="exp-note">
+              Lead/solo developer, owning the build end-to-end from
+              architecture through production deployment.
+            </p>
             <ul class="exp-bullets">
               <li>
-                Designed and built
-                <strong style="color: var(--white); font-weight: 500">Help_Agric</strong>
-                — a deployed agricultural financial investment platform — from
-                scratch.
+                Served as lead/solo developer for
+                <strong style="color: var(--white); font-weight: 500">Help_Agric</strong>,
+                a fully deployed agricultural financial investment platform.
               </li>
               <li>
-                Developed RESTful backend services and database models
-                handling financial data, investments, and user transactions.
+                Designed and implemented RESTful backend services and database
+                models in Spring Boot for user onboarding, investment/portfolio
+                management, and transaction handling.
               </li>
               <li>
-                Built a responsive React frontend focused on clarity and trust
-                for investment-related user flows.
+                Built a responsive, server-rendered frontend with Thymeleaf,
+                prioritising clarity and trust for a non-technical user base.
               </li>
               <li>
-                Worked directly with stakeholders to translate business
-                requirements into production-ready software.
+                Collaborated directly with stakeholders to deliver
+                production-ready features.
               </li>
             </ul>
             <div class="exp-tags">
               <span class="exp-tag">Java</span><span class="exp-tag">Spring Boot</span><span
                 class="exp-tag">PostgreSQL</span><span class="exp-tag">REST APIs</span><span
-                class="exp-tag">React</span><span class="exp-tag">Payment Integrations</span><span
+                class="exp-tag">Thymeleaf</span><span class="exp-tag">Payment Integrations</span><span
                 class="exp-tag">Render</span>
             </div>
           </div>
         </div>
 
-        <!-- CDMWARE -->
+        <!-- EverMarkit -->
         <div class="exp-item reveal reveal-d2">
           <div class="exp-node">2</div>
           <div class="exp-body">
             <div class="exp-top">
-              <div class="exp-role">Backend Developer</div>
-              <div class="exp-period">2025 – Present</div>
+              <div class="exp-role">Full Stack Developer</div>
+              <div class="exp-period">January 2026 – Present</div>
             </div>
-            <div class="exp-company">CDMWARE</div>
+            <div class="exp-company">EverMarkit Resources Limited · Lagos, Nigeria</div>
+            <p class="exp-note">
+              Lead/solo developer for EverMarkit's client-facing platform.
+            </p>
+            <ul class="exp-bullets">
+              <li>
+                Independently designed and built the full React/Vite
+                frontend — including routing, responsiveness, and UI — across
+                home, platform, intelligence, results, and partner pages.
+              </li>
+              <li>
+                Implemented a KYC intake form with Web3Forms integration to
+                support lead capture and onboarding.
+              </li>
+              <li>
+                Built a blog module in PHP/MySQL, chosen for native
+                compatibility with the company's cPanel hosting.
+              </li>
+            </ul>
+            <div class="exp-tags">
+              <span class="exp-tag">React</span><span class="exp-tag">Vite</span><span
+                class="exp-tag">PHP</span><span class="exp-tag">MySQL</span><span
+                class="exp-tag">Web3Forms</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ALRID Nigeria -->
+        <div class="exp-item reveal reveal-d3">
+          <div class="exp-node">3</div>
+          <div class="exp-body">
+            <div class="exp-top">
+              <div class="exp-role">Full Stack Developer</div>
+              <div class="exp-period">January 2026 – Present</div>
+            </div>
+            <div class="exp-company">ALRID Nigeria · Lagos, Nigeria</div>
+            <p class="exp-note">
+              Lead/solo developer, owning the corporate site end-to-end from
+              build through ongoing maintenance.
+            </p>
+            <ul class="exp-bullets">
+              <li>
+                Designed and built a multi-page site for Nigeria's first
+                domestic float glass producer and limestone processor,
+                covering company operations, market analysis, financial
+                projections, and ESG reporting.
+              </li>
+              <li>
+                Implemented client-side routing with React Router and
+                scroll-based interactions using Intersection Observer.
+              </li>
+            </ul>
+            <div class="exp-tags">
+              <span class="exp-tag">React</span><span class="exp-tag">Vite</span><span
+                class="exp-tag">React Router</span><span class="exp-tag">Intersection Observer</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CDMWARE -->
+        <div class="exp-item reveal reveal-d1">
+          <div class="exp-node">4</div>
+          <div class="exp-body">
+            <div class="exp-top">
+              <div class="exp-role">Full Stack Developer</div>
+              <div class="exp-period">Sept 2025 – January 2026</div>
+            </div>
+            <div class="exp-company">CDMWARE · Lagos, Nigeria</div>
             <p class="exp-note">
               Worked on backend systems for the Co-Fund fintech app. Frontend
               handled by a separate team.
@@ -1372,8 +1543,8 @@
         </div>
 
         <!-- IISPPR -->
-        <div class="exp-item reveal reveal-d1">
-          <div class="exp-node">3</div>
+        <div class="exp-item reveal reveal-d2">
+          <div class="exp-node">5</div>
           <div class="exp-body">
             <div class="exp-top">
               <div class="exp-role">
@@ -1416,9 +1587,44 @@
           </div>
         </div>
 
+        <div class="exp-track-label">Mechanical & Industrial Engineering</div>
+        <!-- QSTC -->
+        <div class="exp-item reveal reveal-d3">
+          <div class="exp-node">6</div>
+          <div class="exp-body">
+            <div class="exp-top">
+              <div class="exp-role">Graduate Engineering Trainee (NYSC)</div>
+              <div class="exp-period">Jan 2026 – June 2026</div>
+            </div>
+            <div class="exp-company">QSTC Services Limited · Lagos, Nigeria</div>
+            <ul class="exp-bullets">
+              <li>
+                Supported maintenance and repair operations across facility
+                equipment and mechanical systems.
+              </li>
+              <li>
+                Assisted with fire safety compliance, including inspection
+                and servicing of fire suppression systems.
+              </li>
+              <li>
+                Contributed to access control procedures and site safety
+                operations.
+              </li>
+              <li>
+                Applied mechanical engineering fundamentals to troubleshoot
+                and resolve technical issues in the field.
+              </li>
+            </ul>
+            <div class="exp-tags">
+              <span class="exp-tag">Facility Maintenance</span><span class="exp-tag">Fire
+                Safety</span><span class="exp-tag">Access Control</span><span class="exp-tag">Diagnostics</span>
+            </div>
+          </div>
+        </div>
+
         <!-- NPDC -->
-        <div class="exp-item reveal reveal-d2">
-          <div class="exp-node">4</div>
+        <div class="exp-item reveal reveal-d1">
+          <div class="exp-node">7</div>
           <div class="exp-body">
             <div class="exp-top">
               <div class="exp-role">Industrial Trainee (SIWES)</div>
@@ -1449,8 +1655,8 @@
         </div>
 
         <!-- NNPC -->
-        <div class="exp-item reveal reveal-d1">
-          <div class="exp-node">5</div>
+        <div class="exp-item reveal reveal-d2">
+          <div class="exp-node">8</div>
           <div class="exp-body">
             <div class="exp-top">
               <div class="exp-role">Engineering Intern (SIWES)</div>
@@ -1475,6 +1681,44 @@
               <span class="exp-tag">AutoCAD</span><span class="exp-tag">SolidWorks</span><span class="exp-tag">MS
                 Excel</span><span class="exp-tag">Technical Documentation</span>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & CERTIFICATIONS -->
+  <section id="education" class="section">
+    <div class="wrap">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Background</span>
+        <h2 class="section-title">Education & Certifications</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-layout">
+        <div class="skill-group reveal reveal-d1">
+          <div class="skill-group-title">Education</div>
+          <div class="edu-degree">B.Sc. Mechanical Engineering</div>
+          <div class="edu-school">
+            Benson Idahosa University<br />Benin City, Nigeria
+          </div>
+          <div class="edu-date">Graduated Sept 2025</div>
+        </div>
+        <div class="skill-group reveal reveal-d2">
+          <div class="skill-group-title">Certifications</div>
+          <ul class="cert-list">
+            <li>LCAT — Labmentrix Certificate of Technical Proficiency</li>
+            <li>Basic AI Automation with APIs</li>
+          </ul>
+        </div>
+        <div class="skill-group reveal reveal-d3">
+          <div class="skill-group-title">Interests</div>
+          <div class="skill-chips">
+            <span class="chip">AI-Powered Features</span>
+            <span class="chip">Fintech</span>
+            <span class="chip">Agritech</span>
+            <span class="chip">Industrial & Engineering Software</span>
+            <span class="chip">Product-Focused Development</span>
           </div>
         </div>
       </div>
@@ -1506,12 +1750,13 @@
               A production-deployed agricultural financial investment platform
               built for Hadoy. Handles user onboarding, investment management,
               and portfolio tracking — with a Spring Boot backend, PostgreSQL
-              database, and a responsive React frontend designed for trust and
-              clarity. Integrated payment processing for transaction flows.
+              database, and a responsive, server-rendered Thymeleaf frontend
+              designed for trust and clarity. Integrated payment processing
+              for transaction flows.
             </p>
             <div class="project-stack">
               <span class="chip">Java</span><span class="chip">Spring Boot</span><span
-                class="chip">PostgreSQL</span><span class="chip">React</span><span class="chip">REST APIs</span><span
+                class="chip">PostgreSQL</span><span class="chip">Thymeleaf</span><span class="chip">REST APIs</span><span
                 class="chip">Payment Integration</span><span class="chip">Render</span>
             </div>
             <a href="https://help-agric.onrender.com" class="project-link">View Live</a>
@@ -1795,7 +2040,7 @@
     <div class="wrap">
       <div class="footer-inner">
         <p class="footer-copy">
-          © 2025 Gbede Daniel · Nigeria · Built with React & Java passion.
+          © 2026 Gbede Daniel · Nigeria · Built with React & Java passion.
         </p>
         <div class="footer-links">
           <a href="https://github.com/dani12e" target="_blank">GitHub</a>
